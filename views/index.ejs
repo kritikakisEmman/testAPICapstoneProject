@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocktail Finder</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <header>
+    <h1>🍸 Random Cocktail Generator</h1>
+    <form action="/" method="GET">
+      <button class="refresh-btn">Get New Cocktail</button>
+    </form>
+  </header>
+
+  <main class="cocktail-container">
+    <% if (drink) { %>
+      <div class="card">
+        <img src="<%= drink.strDrinkThumb %>" alt="drink" class="drink-img" />
+        <h2><%= drink.strDrink %></h2>
+
+        <h3>🧾 Ingredients</h3>
+        <ul class="ingredients-list">
+          <% ingredients.forEach(item => { %>
+            <li><strong><%= item.amount %></strong> — <%= item.name %></li>
+          <% }) %>
+        </ul>
+
+        <h3>📝 Instructions</h3>
+        <p><%= drink.strInstructions %></p>
+      </div>
+    <% } else { %>
+      <p>No cocktail found.</p>
+    <% } %>
+  </main>
+</body>
+</html>
